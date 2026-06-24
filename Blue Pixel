@@ -1,0 +1,414 @@
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Tilt+Neon&family=Inter:wght=800&display=swap');
+
+    :root {
+        --bg-color: #060608;
+        --p1-color: #00d2ff;
+        --p2-color: #b700ff;
+    }
+
+    body {
+        color: #ffffff;
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        background-color: var(--bg-color);
+        background-image: url('https://www.toptal.com/designers/subtlepatterns/uploads/dark-wall.png');
+        background-repeat: repeat;
+        background-attachment: scroll;
+        background-blend-mode: soft-light;
+        transition: background-color 0.5s ease;
+    }
+
+    .glow-background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 1;
+        background: radial-gradient(circle at 50% 18%, rgba(0, 210, 255, 0.45) 0%, rgba(0, 210, 255, 0.12) 45%, rgba(0,0,0,0) 80%);
+        transition: background 0.5s ease;
+    }
+
+    header {
+        min-height: 25vh; 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    .logo {
+        font-family: 'Tilt Neon', sans-serif; 
+        font-size: 68px; 
+        text-align: center; 
+        line-height: 1.1; 
+        letter-spacing: 5px; 
+        color: transparent; 
+        -webkit-text-stroke: 2px #ffffff; 
+        text-shadow: 0 0 6px #00d2ff, 0 0 15px #00d2ff, 0 0 35px #00d2ff, 0 0 70px #0084ff; 
+        width: 100%; 
+        padding: 0 10px; 
+        box-sizing: border-box;
+    }
+
+    /* SEARCH BAR */
+    .search-container { display: flex; justify-content: center; width: 100%; margin-bottom: 40px; position: relative; z-index: 200; }
+    #search-input { width: 220px; height: 38px; background: rgba(11, 12, 16, 0.7); border: 1px solid rgba(0, 210, 255, 0.4); border-radius: 20px; color: #ffffff; text-align: center; font-family: 'Inter', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 2px; outline: none; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+    #search-input:focus { width: 320px; max-width: 90vw; border: 2px solid #00d2ff; background: #0b0c10; box-shadow: 0 0 25px rgba(0, 210, 255, 0.8), 0 0 10px rgba(0, 210, 255, 0.4) inset; }
+    #search-input::placeholder { color: rgba(0, 210, 255, 0.8); text-transform: uppercase; font-weight: 800; }
+
+    #search-results-overlay { display: none; position: absolute; top: 50px; left: 50%; transform: translateX(-50%); width: 95%; max-width: 850px; background: rgba(8, 9, 12, 0.96); border: 2px solid #00d2ff; border-radius: 16px; padding: 20px; z-index: 150; box-shadow: 0 30px 60px rgba(0,0,0,0.95), 0 0 30px rgba(0, 210, 255, 0.2); max-height: 55vh; overflow-y: auto; }
+    .search-results-title { font-size: 11px; font-weight: 800; text-transform: uppercase; color: #00d2ff; letter-spacing: 2px; margin-bottom: 15px; border-bottom: 1px solid rgba(0, 210, 255, 0.2); padding-bottom: 8px; }
+    .search-results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; }
+
+    /* MAIN CONTENT HUB */
+    .main-content { position: relative; z-index: 10; padding-bottom: 60px; }
+    .category-section { padding: 10px 20px 25px 20px; }
+    .category-title { font-size: 13px; font-weight: 800; text-transform: uppercase; margin-bottom: 14px; color: #ffffff; letter-spacing: 2px; padding-left: 5px; }
+    .games-row { display: flex; gap: 20px; overflow-x: auto; padding: 5px 5px 20px 5px; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+
+    @media (min-width: 769px) {
+        .games-row::-webkit-scrollbar { height: 6px; display: block; }
+        .games-row::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); border-radius: 10px; }
+        .games-row::-webkit-scrollbar-thumb { background: rgba(0, 210, 255, 0.15); border-radius: 10px; }
+        .games-row::-webkit-scrollbar-thumb:hover { background: rgba(0, 210, 255, 0.5); }
+    }
+    @media (max-width: 768px) { .games-row::-webkit-scrollbar { display: none; } }
+
+    /* CARDS DESIGNS */
+    .game-card { min-width: 240px; height: 135px; border-radius: 14px; position: relative; cursor: pointer; transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1); overflow: hidden; border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 10px 25px rgba(0,0,0,0.7); }
+    .search-results-grid .game-card { min-width: 100%; }
+
+    .banner-cyber { background: linear-gradient(135deg, #120c1f 0%, #050508 100%); background-image: repeating-linear-gradient(45deg, rgba(0, 212, 255, 0.05) 0px, rgba(0, 212, 255, 0.05) 2px, transparent 2px, transparent 10px); }
+    .banner-galaxy { background: linear-gradient(135deg, #091a24 0%, #03070a 100%); background-image: radial-gradient(circle at 80% 20%, rgba(0, 210, 255, 0.15) 0%, transparent 50%); }
+    .banner-pixel { background: linear-gradient(135deg, #1a0f0f 0%, #060303 100%); background-image: linear-gradient(90deg, rgba(255, 0, 100, 0.03) 1px, transparent 1px), linear-gradient(rgba(255, 0, 100, 0.03) 1px, transparent 1px); background-size: 15px 15px; }
+    .banner-racing { background: linear-gradient(135deg, #1f190c 0%, #080603 100%); background-image: repeating-linear-gradient(-45deg, rgba(255, 200, 0, 0.04) 0px, rgba(255, 200, 0, 0.04) 4px, transparent 4px, transparent 12px); }
+    .banner-arcade { background: linear-gradient(135deg, #0a1f14 0%, #030a06 100%); background-image: repeating-radial-gradient(circle at 50% 50%, rgba(0, 255, 136, 0.04) 0, transparent 12px); }
+    .banner-puzzle { background: linear-gradient(135deg, #1a0a1f 0%, #08030a 100%); background-image: linear-gradient(45deg, rgba(183, 0, 255, 0.03) 25%, transparent 25%, transparent 75%, rgba(183, 0, 255, 0.03) 75%, rgba(183, 0, 255, 0.03)); background-size: 20px 20px; }
+
+    /* DASHBOARD BILD FÜR BLOCK MATCH MEMORY */
+    .banner-playable-memory {
+        background-image: url('https://images.prodia.xyz/86b0a8f8-b3d1-4ca6-b5fa-08d234a5d93c.png') !important;
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        border: 1px solid rgba(0, 210, 255, 0.4) !important;
+    }
+
+    .banner-playable-memory::after {
+        content: 'SPIELBAR'; position: absolute; top: 10px; right: 10px; background: #ff0055; color: #fff;
+        font-size: 8px; padding: 3px 7px; border-radius: 10px; letter-spacing: 1px; font-weight: 900;
+        box-shadow: 0 0 10px #ff0055; z-index: 2;
+    }
+
+    .game-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: #00d2ff; opacity: 0.3; }
+    .banner-pixel::before { background: #ff0055; }
+    .banner-racing::before { background: #ffaa00; }
+    .banner-arcade::before { background: #00ff88; }
+    .banner-puzzle::before { background: #b700ff; }
+    .banner-playable-memory::before { display: none; }
+
+    .game-card:hover, .game-card:active { transform: scale(1.03); box-shadow: 0 0 25px rgba(0, 210, 255, 0.5); }
+    .banner-pixel:hover { border-color: #ff0055; box-shadow: 0 0 25px rgba(255, 0, 85, 0.5); }
+    .banner-racing:hover { border-color: #ffaa00; box-shadow: 0 0 25px rgba(255, 170, 0, 0.5); }
+    .banner-arcade:hover { border-color: #00ff88; box-shadow: 0 0 25px rgba(0, 255, 136, 0.5); }
+    .banner-puzzle:hover { border-color: #b700ff; box-shadow: 0 0 25px rgba(183, 0, 255, 0.5); }
+    .banner-playable-memory:hover { border-color: #00d2ff !important; box-shadow: 0 0 30px rgba(0, 210, 255, 0.8) !important; }
+
+    .game-info { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.95)); padding: 14px; font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+
+    @media (max-width: 768px) {
+        .logo { font-size: 42px; -webkit-text-stroke: 1.5px #ffffff; letter-spacing: 3px; }
+        header { min-height: 18vh; }
+        .category-section { padding: 5px 15px 20px 15px; }
+        .game-card { min-width: 200px; height: 115px; }
+    }
+
+    /* PLATFORM ERROR SCREEN */
+    #error-view { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1000; flex-direction: column; align-items: center; justify-content: center; background-color: #060608; }
+    .neon-404 { font-family: 'Tilt Neon', sans-serif; font-size: 110px; color: transparent; -webkit-text-stroke: 2px #ffffff; text-shadow: 0 0 10px #ff0055, 0 0 25px #ff0055, 0 0 60px #ff0055; line-height: 1; margin-bottom: 10px; }
+    .error-message { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.6); margin-bottom: 40px; text-align: center; padding: 0 20px; }
+    .back-button { background: transparent; border: 2px solid #00d2ff; color: #00d2ff; padding: 12px 25px; border-radius: 30px; font-family: 'Inter', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 2px; cursor: pointer; text-transform: uppercase; box-shadow: 0 0 15px rgba(0,210,255,0.3); transition: all 0.2s; z-index: 1100; }
+    .back-button:hover { background: #00d2ff; color: #060608; box-shadow: 0 0 30px #00d2ff; }
+
+    /* MEMORY GAME VIEW */
+    #memory-view {
+        display: none; position: absolute; top: 0; left: 0; width: 100%; min-height: 100vh;
+        box-sizing: border-box; padding: 40px 20px; flex-direction: column; align-items: center; z-index: 50;
+    }
+
+    .memory-setup { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; margin-top: 10vh; }
+    .memory-setup h2 { font-size: 28px; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 30px; text-shadow: 0 0 15px rgba(255,255,255,0.3); }
+    .mode-btn {
+        width: 260px; padding: 16px; margin: 12px; background: rgba(255,255,255,0.03); border: 2px solid rgba(255,255,255,0.1);
+        border-radius: 14px; color: #fff; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 800;
+        text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: all 0.3s;
+    }
+    .mode-btn:hover { background: #00d2ff; color: #060608; border-color: #00d2ff; box-shadow: 0 0 25px #00d2ff; transform: translateY(-2px); }
+
+    .memory-arena { display: none; flex-direction: column; align-items: center; width: 100%; max-width: 600px; }
+    .status-banner {
+        font-size: 20px; font-weight: 800; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 25px;
+        text-align: center; padding: 10px 30px; border-radius: 30px; background: rgba(0,0,0,0.4);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: all 0.3s;
+    }
+
+    .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; width: 100%; margin-bottom: 30px; }
+    .memory-card {
+        aspect-ratio: 1 / 1; background: #11131c; border: 2px solid rgba(255,255,255,0.1); border-radius: 12px;
+        cursor: pointer; position: relative; transform-style: preserve-3d; transition: transform 0.4s, border-color 0.3s, box-shadow 0.3s;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    .memory-card.flipped { transform: rotateY(180deg); }
+    .memory-card.matched { pointer-events: none; opacity: 0.6; border-color: #00ff88 !important; box-shadow: 0 0 15px rgba(0, 255, 136, 0.3); }
+
+    .card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; border-radius: 10px; }
+    .card-back { background: radial-gradient(circle, #1a1d29 0%, #0d0f16 100%); font-size: 24px; color: #00d2ff; font-family: 'Tilt Neon', sans-serif; }
+    .card-front { background: #171b26; transform: rotateY(180deg); font-size: 32px; }
+
+    @media (max-width: 480px) { .memory-grid { gap: 10px; } .card-front { font-size: 24px; } }
+</style>
+
+<div class="glow-background" id="main-glow"></div>
+
+<div id="hub-view">
+    <header>
+        <div class="logo">BLUE PIXEL</div>
+    </header>
+
+    <div class="search-container">
+        <input type="text" id="search-input" placeholder="SUCHE" autocomplete="off">
+        <div id="search-results-overlay">
+            <div class="search-results-title">Beste Treffer für deine Suche</div>
+            <div class="search-results-grid" id="results-grid"></div>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <section class="category-section">
+            <div class="category-title">Für dich empfohlen</div>
+            <div class="games-row">
+                <div class="game-card banner-cyber" onclick="openGame('Cyber Runner')"><div class="game-info" style="color: #00d2ff;">Cyber Runner</div></div>
+                <div class="game-card banner-galaxy" onclick="openGame('Galaxy Blaster')"><div class="game-info" style="color: #00d2ff;">Galaxy Blaster</div></div>
+                <div class="game-card banner-pixel" onclick="openGame('Pixel Dungeon')"><div class="game-info" style="color: #ff0055;">Pixel Dungeon</div></div>
+                <div class="game-card banner-arcade" onclick="openGame('Neon Bounce')"><div class="game-info" style="color: #00ff88;">Neon Bounce</div></div>
+                <div class="game-card banner-racing" onclick="openGame('Turbo Drift')"><div class="game-info" style="color: #ffaa00;">Turbo Drift</div></div>
+                <div class="game-card banner-arcade" onclick="openGame('Neon Snake')"><div class="game-info" style="color: #00ff88;">Neon Snake</div></div>
+            </div>
+        </section>
+
+        <section class="category-section">
+            <div class="category-title">Action & Arcade</div>
+            <div class="games-row">
+                <div class="game-card banner-arcade" onclick="openGame('Neon Snake')"><div class="game-info" style="color: #00ff88;">Neon Snake</div></div>
+                <div class="game-card banner-cyber" onclick="openGame('Space Invaders 2.0')"><div class="game-info" style="color: #00d2ff;">Space Invaders 2.0</div></div>
+                <div class="game-card banner-racing" onclick="openGame('Drift City')"><div class="game-info" style="color: #ffaa00;">Drift City</div></div>
+                <div class="game-card banner-galaxy" onclick="openGame('Meteor Storm')"><div class="game-info" style="color: #00d2ff;">Meteor Storm</div></div>
+                <div class="game-card banner-pixel" onclick="openGame('Laser Shield')"><div class="game-info" style="color: #ff0055;">Laser Shield</div></div>
+                <div class="game-card banner-arcade" onclick="openGame('Hyper Pinball')"><div class="game-info" style="color: #00ff88;">Hyper Pinball</div></div>
+            </div>
+        </section>
+
+        <section class="category-section">
+            <div class="category-title">Puzzle & Strategie</div>
+            <div class="games-row">
+                <div class="game-card banner-playable-memory" onclick="openGame('Block Match')"></div>
+                <div class="game-card banner-puzzle" onclick="openGame('Cyber Chess')"><div class="game-info" style="color: #b700ff;">Cyber Chess</div></div>
+                <div class="game-card banner-cyber" onclick="openGame('Grid Control')"><div class="game-info" style="color: #00d2ff;">Grid Control</div></div>
+                <div class="game-card banner-puzzle" onclick="openGame('Neon Logic')"><div class="game-info" style="color: #b700ff;">Neon Logic</div></div>
+                <div class="game-card banner-galaxy" onclick="openGame('Quantum Core')"><div class="game-info" style="color: #00d2ff;">Quantum Core</div></div>
+            </div>
+        </section>
+
+        <section class="category-section">
+            <div class="category-title">Retro Klassiker</div>
+            <div class="games-row">
+                <div class="game-card banner-pixel" onclick="openGame('8-Bit Quest')"><div class="game-info" style="color: #ff0055;">8-Bit Quest</div></div>
+                <div class="game-card banner-arcade" onclick="openGame('Pac-Neon')"><div class="game-info" style="color: #00ff88;">Pac-Neon</div></div>
+                <div class="game-card banner-puzzle" onclick="openGame('Brick Breaker')"><div class="game-info" style="color: #b700ff;">Brick Breaker</div></div>
+                <div class="game-card banner-cyber" onclick="openGame('Retro Grid')"><div class="game-info" style="color: #00d2ff;">Retro Grid</div></div>
+                <div class="game-card banner-racing" onclick="openGame('Pixel Moto')"><div class="game-info" style="color: #ffaa00;">Pixel Moto</div></div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div id="error-view">
+    <div class="neon-404">404</div>
+    <div class="error-message" id="error-game-name">Spiel konnte nicht geladen werden</div>
+    <button class="back-button" onclick="closeGame()">← Zurück zum Hub</button>
+</div>
+
+<div id="memory-view">
+    <button class="back-button" style="margin-bottom: 20px;" onclick="closeGame()">← Hub verlassen</button>
+    
+    <div class="memory-setup" id="memory-setup-screen">
+        <h2>Block Match Memory</h2>
+        <button class="mode-btn" onclick="startMemoryGame('bot')">Gegen Bot</button>
+        <button class="mode-btn" onclick="startMemoryGame('2p')">2 Spieler</button>
+    </div>
+
+    <div class="memory-arena" id="memory-game-arena">
+        <div class="status-banner" id="turn-indicator">Spieler 1 ist dran</div>
+        <div class="memory-grid" id="card-grid"></div>
+    </div>
+</div>
+
+<script>
+    const spieleDatenbank = [
+        { name: "Cyber Runner", style: "banner-cyber", color: "#00d2ff" },
+        { name: "Galaxy Blaster", style: "banner-galaxy", color: "#00d2ff" },
+        { name: "Pixel Dungeon", style: "banner-pixel", color: "#ff0055" },
+        { name: "Neon Bounce", style: "banner-arcade", color: "#00ff88" },
+        { name: "Turbo Drift", style: "banner-racing", color: "#ffaa00" },
+        { name: "Neon Snake", style: "banner-arcade", color: "#00ff88" },
+        { name: "Space Invaders 2.0", style: "banner-cyber", color: "#00d2ff" },
+        { name: "Drift City", style: "banner-racing", color: "#ffaa00" },
+        { name: "Meteor Storm", style: "banner-galaxy", color: "#00d2ff" },
+        { name: "Laser Shield", style: "banner-pixel", color: "#ff0055" },
+        { name: "Cyber Chess", style: "banner-puzzle", color: "#b700ff" },
+        { name: "Block Match", style: "banner-playable-memory", color: "#b700ff" },
+        { name: "Grid Control", style: "banner-cyber", color: "#00d2ff" },
+        { name: "Neon Logic", style: "banner-puzzle", color: "#b700ff" },
+        { name: "Quantum Core", style: "banner-galaxy", color: "#00d2ff" },
+        { name: "8-Bit Quest", style: "banner-pixel", color: "#ff0055" },
+        { name: "Pac-Neon", style: "banner-arcade", color: "#00ff88" },
+        { name: "Brick Breaker", style: "banner-puzzle", color: "#b700ff" },
+        { name: "Retro Grid", style: "banner-cyber", color: "#00d2ff" },
+        { name: "Pixel Moto", style: "banner-racing", color: "#ffaa00" }
+    ];
+
+    function openGame(g) {
+        document.getElementById('hub-view').style.display = 'none';
+        document.getElementById('search-results-overlay').style.display = 'none';
+        document.getElementById('search-input').value = '';
+        if(g === 'Block Match') {
+            document.getElementById('memory-view').style.display = 'flex';
+            resetMemoryToSetup();
+        } else {
+            document.getElementById('error-view').style.display = 'flex';
+            document.getElementById('error-game-name').innerText = `"${g}" wird bald hinzugefügt!`;
+        }
+    }
+
+    function closeGame() {
+        document.getElementById('error-view').style.display = 'none';
+        document.getElementById('memory-view').style.display = 'none';
+        document.getElementById('hub-view').style.display = 'block';
+        document.body.style.backgroundColor = "#060608";
+        document.getElementById('main-glow').style.background = "radial-gradient(circle at 50% 18%, rgba(0, 210, 255, 0.45) 0%, rgba(0, 210, 255, 0.12) 45%, rgba(0,0,0,0) 80%)";
+    }
+
+    const memoryIcons = ['👾', '🚀', '💎', '🕹', '🏎', '🔋', '🔮', '⚔️'];
+    let memoryCards = [], flippedCards = [], memoryMode = '2p', currentTurn = 1, lockGrid = false;
+
+    function resetMemoryToSetup() {
+        document.getElementById('memory-setup-screen').style.display = 'flex';
+        document.getElementById('memory-game-arena').style.display = 'none';
+        document.body.style.backgroundColor = "#060608";
+        document.getElementById('main-glow').style.background = "radial-gradient(circle at 50% 18%, rgba(0, 210, 255, 0.45) 0%, rgba(0, 210, 255, 0.12) 45%, rgba(0,0,0,0) 80%)";
+    }
+
+    function startMemoryGame(m) {
+        memoryMode = m; currentTurn = 1; flippedCards = []; lockGrid = false;
+        document.getElementById('memory-setup-screen').style.display = 'none';
+        document.getElementById('memory-game-arena').style.display = 'flex';
+        updateVisualTurnTheme();
+        let deck = [...memoryIcons, ...memoryIcons].sort(() => Math.random() - 0.5);
+        const grid = document.getElementById('card-grid'); grid.innerHTML = '';
+        memoryCards = deck.map((icon, idx) => {
+            const card = document.createElement('div'); card.className = 'memory-card';
+            card.dataset.icon = icon; card.dataset.id = idx;
+            card.innerHTML = `<div class="card-back">?</div><div class="card-front">${icon}</div>`;
+            card.addEventListener('click', () => {
+                if (lockGrid || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+                if (memoryMode === 'bot' && currentTurn === 2) return;
+                card.classList.add('flipped'); flippedCards.push(card);
+                if (flippedCards.length === 2) {
+                    lockGrid = true;
+                    const [c1, c2] = flippedCards;
+                    if (c1.dataset.icon === c2.dataset.icon) {
+                        setTimeout(() => {
+                            c1.classList.add('matched'); c2.classList.add('matched'); flippedCards = []; lockGrid = false;
+                            if (memoryCards.every(c => c.classList.contains('matched'))) {
+                                document.getElementById('turn-indicator').innerText = "Gewonnen!";
+                            } else if(memoryMode === 'bot' && currentTurn === 2) {
+                                setTimeout(botAction, 600);
+                            }
+                        }, 400);
+                    } else {
+                        setTimeout(() => {
+                            c1.classList.remove('flipped'); c2.classList.remove('flipped'); flippedCards = [];
+                            currentTurn = currentTurn === 1 ? 2 : 1; updateVisualTurnTheme(); lockGrid = false;
+                            if (memoryMode === 'bot' && currentTurn === 2) setTimeout(botAction, 700);
+                        }, 900);
+                    }
+                }
+            });
+            grid.appendChild(card); return card;
+        });
+    }
+
+    function updateVisualTurnTheme() {
+        const ind = document.getElementById('turn-indicator'), gl = document.getElementById('main-glow');
+        if (currentTurn === 1) {
+            ind.innerText = "Spieler 1 ist dran"; ind.style.color = "#00d2ff"; document.body.style.backgroundColor = "#04141c";
+            gl.style.background = "radial-gradient(circle at 50% 50%, rgba(0, 210, 255, 0.4) 0%, rgba(0,0,0,0) 70%)";
+        } else {
+            ind.innerText = memoryMode === 'bot' ? "Bot überlegt..." : "Spieler 2 ist dran"; ind.style.color = "#b700ff"; document.body.style.backgroundColor = "#14041c";
+            gl.style.background = "radial-gradient(circle at 50% 50%, rgba(183, 0, 255, 0.4) 0%, rgba(0,0,0,0) 70%)";
+        }
+    }
+
+    function botAction() {
+        if (currentTurn === 1) return;
+        const avail = memoryCards.filter(c => !c.classList.contains('flipped') && !c.classList.contains('matched'));
+        if (avail.length < 2) return;
+        const c1 = avail[Math.floor(Math.random() * avail.length)]; c1.classList.add('flipped'); flippedCards.push(c1);
+        setTimeout(() => {
+            const rem = avail.filter(c => c.dataset.id !== c1.dataset.id);
+            const c2 = rem[Math.floor(Math.random() * rem.length)]; c2.classList.add('flipped'); flippedCards.push(c2);
+            lockGrid = true;
+            if (c1.dataset.icon === c2.dataset.icon) {
+                setTimeout(() => {
+                    c1.classList.add('matched'); c2.classList.add('matched'); flippedCards = []; lockGrid = false;
+                    if (memoryCards.every(c => c.classList.contains('matched'))) {
+                        document.getElementById('turn-indicator').innerText = "Gewonnen!";
+                    } else { setTimeout(botAction, 600); }
+                }, 400);
+            } else {
+                setTimeout(() => {
+                    c1.classList.remove('flipped'); c2.classList.remove('flipped'); flippedCards = [];
+                    currentTurn = 1; updateVisualTurnTheme(); lockGrid = false;
+                }, 900);
+            }
+        }, 600);
+    }
+
+    /* SEARCH */
+    function checkFuzzyMatch(s, t) {
+        s = s.toLowerCase().trim(); t = t.toLowerCase().trim();
+        return !s ? false : (t.includes(s) ? true : false);
+    }
+
+    document.getElementById('search-input').addEventListener('input', function(e) {
+        const w = e.target.value, ov = document.getElementById('search-results-overlay'), gr = document.getElementById('results-grid');
+        gr.innerHTML = ''; if (!w.trim()) { ov.style.display = 'none'; return; }
+        let f = false;
+        spieleDatenbank.forEach(s => {
+            if (checkFuzzyMatch(w, s.name)) {
+                f = true; const c = document.createElement('div'); c.className = `game-card ${s.style}`;
+                c.onclick = () => openGame(s.name); const inf = document.createElement('div');
+                inf.className = 'game-info'; inf.style.color = s.color; inf.innerText = s.name;
+                c.appendChild(inf); gr.appendChild(c);
+            }
+        });
+        ov.style.display = 'block';
+        if (!f) gr.innerHTML = '<div style="color:rgba(255,255,255,0.4);font-size:13px;padding:10px;text-align:center;width:100%;">Keine Spiele gefunden...</div>';
+    });
+</script>
